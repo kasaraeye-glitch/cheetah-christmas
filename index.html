@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Pattaya&family=Anton&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<button id="music" class="music" aria-label="เปิด/ปิดเพลง" hidden>🔊</button>
+
+<!-- หน้าแรก -->
+<main id="stage" class="stage">
+  <div class="sky" aria-hidden="true"><div class="aurora"></div><div id="stars"></div></div>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="hills" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">25 · 12 · 2026</p>
+    <h1 class="hero-title">Merry Christmas</h1>
+    <svg class="flourish" viewBox="0 0 400 30" aria-hidden="true">
+      <path class="fl" d="M18 17 Q70 4 120 15 T182 15"/><path class="fl" d="M218 15 Q270 4 320 15 T382 17"/>
+      <path class="fl-heart" d="M200 24 C187 15 189 5 200 11 C211 5 213 15 200 24Z"/>
+    </svg>
+    <p class="hero-sub">มีจดหมายฉบับหนึ่ง เขียนถึงเธอคนเดียว ♥</p>
+  </header>
+
+  <div class="scene">
+    <div class="tree-wrap" id="treeWrap">
+      <div class="tree-glow" aria-hidden="true"></div>
+      <svg id="tree" viewBox="0 0 200 230" aria-hidden="true"></svg>
+      <button class="star" id="star" aria-label="ดาว"><span>★</span></button>
+    </div>
+    <div class="env-wrap" id="envWrap">
+      <button class="env" id="envelope" aria-label="เปิดซองจดหมาย">
+        <span class="env-back"></span>
+        <span class="letter"><i>for you ♥</i></span>
+        <span class="env-front"></span>
+        <span class="flap"></span>
+        <span class="shine"></span>
+        <span class="env-title">Christmas Day</span>
+        <span class="env-to">To: cheetah</span>
+        <span class="post">🎄</span>
+        <span class="seal">♥</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="hint">แตะที่ซองเพื่อเปิด</p>
+  <div class="chips">
+    <span class="chip">💬 คุยกันมาแล้ว <b id="days">0</b> วัน</span>
+    <button class="gift-btn talk-btn" id="talkBtn" hidden>🃏 Deep Talk</button>
+    <button class="gift-btn" id="giftBtn" hidden>🎁 กล่องคูปอง <span id="giftLeft"></span></button>
+  </div>
+</main>
+
+<!-- หน้าความทรงจำ (ขึ้นทีละเรื่องตรงกลาง) -->
+<section id="story" class="story" hidden>
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <div class="tint" aria-hidden="true"></div>
+  <header class="story-top">
+    <p class="chap" id="chap"></p>
+    <div class="lights" id="lights"></div>
+  </header>
+  <div class="story-center" id="storyCenter" aria-live="polite"></div>
+  <nav class="story-nav">
+    <button class="nav-btn" id="prevBtn" aria-label="ย้อนกลับ">‹</button>
+    <span class="tap-hint" id="tapHint">แตะเพื่ออ่านต่อ</span>
+    <button class="nav-btn" id="nextBtn" aria-label="ถัดไป">›</button>
+  </nav>
+</section>
+
+<section id="fin" class="fin" hidden></section>
+
+<script src="script.js"></script>
+</body>
+</html>
