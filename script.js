@@ -29,7 +29,7 @@ const stories = [
   {"date": "30 พ.ย. 2026", "title": "", "text": "มีคนกลับไต้หวันแล้ว เปิดกล้องคุยกันฉ่ำ น่าร้ากก ชอบ มีฟามสุขมั่กๆเลย", "img": "", "mood": "love"},
   {"date": "9 ธ.ค. 2026", "title": "", "text": "เค้าไปทำเล็บอีกแล้ว แต่ลายเบ้บๆเลือกนะ จะให้เลือกตลอดไปเลย ><", "img": "","mood": "sad"},
   {"date": "24 ธ.ค. 2026", "title": "", "text": "มีคนจะกลับไทยอีกแล้ว คิดถึงแย่เลย", "img": "","mood": "sad"},
-  {"date": "25 ธ.ค. 2026", "title": "", "text": "วันคริสมาสปีแรกที่อยู่ด้วยกัน ถึงแม้ว่าเบ้บจะไม่ค่อยว่าง แต่เค้าก็ดีใจมากๆที่ได้อยู่กับเบ้บนะ อยู่ด้วยกันไปในทุกๆปีเลยน้า ไออ้วนของเค้า", "img": "","mood": "love"},
+  {"date": "25 ธ.ค. 2026", "title": "", "text": "สุขสันต์วันคริสต์มาสนะ เป็นปีแรกของเรา ถึงแม้ว่าจะไม่ได้อยู่ด้วยกันและเบ้บก็น่าจะจะไม่ค่อยว่าง แต่เค้าก็ดีใจมากๆที่ได้มีเบ้บอยู่นะ อยู่ด้วยกันไปในทุกๆเทศกาลเลยน้า ไออ้วนของเค้า จุ้บบบบ", "img": "","mood": "love"},
 ];
 const finalMessage = "Merry Christmas ♥";
 const question = "ปีหน้า…ขออยู่ข้างๆ เธออีกปีนะ?";
@@ -587,7 +587,7 @@ function stepLetter(i) {
   const finish = () => {
     if (done) return; done = true; clearInterval(tm);
     p.textContent = letterText; p.classList.remove("typing");
-    nextBtn(i, "อีกนิดเดียว 🏆");
+    nextBtn(i, "ไปกันต่อ 🏆");
   };
   const tm = setInterval(() => { p.textContent = chars.slice(0, ++n).join(""); if (n >= chars.length) finish(); }, 60);
   paper.onclick = finish; // แตะเพื่อข้ามไปจบ
@@ -800,7 +800,7 @@ function showTalkPrompt() {
   o.querySelector(".tp-done").onclick = () => {   // พูดจบ = หัวใจโปรย แล้วชวนเปิดการ์ดต่อ
     hearts(30);
     box.querySelector("h3").textContent = "ขอบคุณนะ ♥";
-    box.querySelector("p").innerHTML = "รักนะ รักมากที่สุด<br>deep talk กันมั้ย?";
+    box.querySelector("p").innerHTML = "รักพี่ต้าที่สุดเลย<br>deep talk กันมั้ย?";
     box.querySelector(".tp-wave").remove(); box.querySelector(".tp-done").remove();
   };
   o.querySelector(".tp-cards").onclick = () => openTalk();
