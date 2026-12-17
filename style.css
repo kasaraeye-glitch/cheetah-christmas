@@ -560,3 +560,12 @@ body{
 .dt-tip{font-size:max(14px,2svh)}
 .dt-btn{font-size:max(15px,2.2svh);padding:.8em 1.8em}
 .dt-x{width:max(42px,5svh);height:max(42px,5svh);font-size:max(16px,2svh)}
+/* ====== แถบปรับความดังเพลง ====== */
+.vol-box{position:fixed;top:64px;right:14px;z-index:60;padding:12px 14px;border-radius:999px;
+  background:rgba(15,45,36,.85);border:1px solid rgba(227,185,90,.5);backdrop-filter:blur(6px);
+  box-shadow:0 8px 20px rgba(0,0,0,.4);animation:fadeUp .25s ease}
+.vol-box input{display:block;width:150px;height:6px;border-radius:6px;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(90deg,var(--gold) var(--p,50%),rgba(251,243,226,.25) var(--p,50%))}
+.vol-box input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--cream);
+  border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.vol-box input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--cream);border:2px solid var(--gold)}
