@@ -475,12 +475,23 @@ function startMusic() {
     tone.connect(dry); dry.connect(master);
     tone.connect(rv); rv.connect(wet); wet.connect(master);
     playing = true; playSong();
-    const b = $("music"); b.hidden = false;
-    b.onclick = () => {
-      playing = !playing;
-      master.gain.setTargetAtTime(playing ? VOL : 0, ac.currentTime, 0.1);
-      b.textContent = playing ? "🔊" : "🔇";
+    // ปุ่มลำโพง: แตะเพื่อเปิด/ปิดแถบปรับเสียง แล้วเลื่อนซ้าย-ขวาเพื่อปรับดังเบา
+    const b = $("music"), box = $("volBox"), vol = $("vol");
+    let level = 50; // ค่าเริ่มต้น 0-100 (50 = ดังเท่าเดิม)
+    try { const s = localStorage.getItem("musicVol"); if (s !== null) level = +s; } catch (e) {}
+    const applyVol = () => {
+      playing = level > 0;
+      master.gain.setTargetAtTime(VOL * 2 * level / 100, ac.currentTime, 0.1);
+      b.textContent = level === 0 ? "🔇" : level < 50 ? "🔉" : "🔊";
+      vol.style.setProperty("--p", level + "%");
+      try { localStorage.setItem("musicVol", level); } catch (e) {}
     };
+    vol.value = level; applyVol();
+    vol.oninput = () => { level = +vol.value; applyVol(); };
+    b.hidden = false;
+    b.onclick = (e) => { e.stopPropagation(); box.hidden = !box.hidden; };
+    [b, box].forEach((el) => el.addEventListener("pointerdown", (e) => e.stopPropagation()));
+    document.addEventListener("pointerdown", () => { box.hidden = true; });
   } catch (e) { /* เบราว์เซอร์ไม่รองรับเสียง ข้ามไป */ }
 }
 
